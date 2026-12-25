@@ -33,7 +33,13 @@ def housing_model(mode):
 def predict_housing(mode,borough,typ='F',tenure='L',new_build='N'):
  m=housing_model(mode)
  if borough not in m['boroughs']:raise ValueError('Borough was not represented in model training')
- d=pd.DataFrame([dict(borough=borough,property_type=typ,tenure=tenure,new_build=new_build,date=m['last_date'])]); p=float(m['model'].predict(features(d))[0]);q=m['interval'];return {'estimate':round(p),'lower':round(max(0,p-q)),'upper':round(p+q),'as_of':m['last_date'],'evaluation':m['evaluation']}
+ d=pd.DataFrame([dict(borough=borough,property_type=typ,tenure=tenure,new_build=new_build,date=m['last_date'])]); p=float(m['model'].predict(features(d))[0]);q=m['interval'];prediction = {'estimate':round(p),'lower':round(max(0,p-q)),'upper':round(p+q),'as_of':m['last_date'],'evaluation':m['evaluation']}
+ try:
+  from .xai import explain
+  prediction['explanation'] = explain(m, features(d), FEATURES)
+ except Exception:
+  prediction['explanation'] = {'rows': [], 'notes': ['Model explanation unavailable; original estimate retained.']}
+ return prediction
 
 def train_air(d):
  d=d.copy();d.timestamp=pd.to_datetime(d.timestamp,utc=True);d=d.sort_values('timestamp');d.value=pd.to_numeric(d.value,errors='coerce')
