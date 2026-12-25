@@ -1,0 +1,496 @@
+borough,year,population
+Barking And Dagenham,2011,187029
+Barking And Dagenham,2012,191453
+Barking And Dagenham,2013,196204
+Barking And Dagenham,2014,201244
+Barking And Dagenham,2015,206450
+Barking And Dagenham,2016,211047
+Barking And Dagenham,2017,214017
+Barking And Dagenham,2018,216298
+Barking And Dagenham,2019,218828
+Barking And Dagenham,2020,219227
+Barking And Dagenham,2021,218714
+Barking And Dagenham,2022,221769
+Barking And Dagenham,2023,227908
+Barking And Dagenham,2024,234866
+Barking And Dagenham,2025,238295
+Barnet,2011,357538
+Barnet,2012,363260
+Barnet,2013,368611
+Barnet,2014,373853
+Barnet,2015,377826
+Barnet,2016,382925
+Barnet,2017,384117
+Barnet,2018,387574
+Barnet,2019,390590
+Barnet,2020,391046
+Barnet,2021,388955
+Barnet,2022,391926
+Barnet,2023,399842
+Barnet,2024,406198
+Barnet,2025,408087
+Bexley,2011,232774
+Bexley,2012,234435
+Bexley,2013,236169
+Bexley,2014,239112
+Bexley,2015,241427
+Bexley,2016,244006
+Bexley,2017,244494
+Bexley,2018,245244
+Bexley,2019,246622
+Bexley,2020,246924
+Bexley,2021,246637
+Bexley,2022,247977
+Bexley,2023,252070
+Bexley,2024,256288
+Bexley,2025,257103
+Brent,2011,312245
+Brent,2012,317984
+Brent,2013,324345
+Brent,2014,329981
+Brent,2015,335605
+Brent,2016,339524
+Brent,2017,342439
+Brent,2018,345558
+Brent,2019,347424
+Brent,2020,343988
+Brent,2021,339248
+Brent,2022,344163
+Brent,2023,352153
+Brent,2024,355398
+Brent,2025,352201
+Bromley,2011,310554
+Bromley,2012,314663
+Bromley,2013,318582
+Bromley,2014,321800
+Bromley,2015,325653
+Bromley,2016,327701
+Bromley,2017,329134
+Bromley,2018,330367
+Bromley,2019,331192
+Bromley,2020,331247
+Bromley,2021,329899
+Bromley,2022,330047
+Bromley,2023,332418
+Bromley,2024,334641
+Bromley,2025,336048
+Camden,2011,220087
+Camden,2012,219647
+Camden,2013,221348
+Camden,2014,221095
+Camden,2015,221032
+Camden,2016,221024
+Camden,2017,218833
+Camden,2018,217915
+Camden,2019,217136
+Camden,2020,214768
+Camden,2021,210968
+Camden,2022,219521
+Camden,2023,220879
+Camden,2024,220558
+Camden,2025,216658
+City Of London,2011,7412
+City Of London,2012,7514
+City Of London,2013,7537
+City Of London,2014,7567
+City Of London,2015,7668
+City Of London,2016,7737
+City Of London,2017,7877
+City Of London,2018,8165
+City Of London,2019,8765
+City Of London,2020,8331
+City Of London,2021,8689
+City Of London,2022,12020
+City Of London,2023,14514
+City Of London,2024,15497
+City Of London,2025,15631
+Croydon,2011,364815
+Croydon,2012,369617
+Croydon,2013,374270
+Croydon,2014,378244
+Croydon,2015,381277
+Croydon,2016,384382
+Croydon,2017,385567
+Croydon,2018,386999
+Croydon,2019,390643
+Croydon,2020,392101
+Croydon,2021,390691
+Croydon,2022,393903
+Croydon,2023,402011
+Croydon,2024,408636
+Croydon,2025,410085
+Ealing,2011,339314
+Ealing,2012,344834
+Ealing,2013,350650
+Ealing,2014,354660
+Ealing,2015,359144
+Ealing,2016,362163
+Ealing,2017,362670
+Ealing,2018,364208
+Ealing,2019,367284
+Ealing,2020,367936
+Ealing,2021,366762
+Ealing,2022,371951
+Ealing,2023,381747
+Ealing,2024,387680
+Ealing,2025,387072
+Enfield,2011,313935
+Enfield,2012,317780
+Enfield,2013,321754
+Enfield,2014,326340
+Enfield,2015,330868
+Enfield,2016,333295
+Enfield,2017,333077
+Enfield,2018,334000
+Enfield,2019,335151
+Enfield,2020,333149
+Enfield,2021,329876
+Enfield,2022,328898
+Enfield,2023,330673
+Enfield,2024,331421
+Enfield,2025,329400
+Greenwich,2011,255483
+Greenwich,2012,260360
+Greenwich,2013,264036
+Greenwich,2014,268305
+Greenwich,2015,274230
+Greenwich,2016,278768
+Greenwich,2017,282376
+Greenwich,2018,285773
+Greenwich,2019,288205
+Greenwich,2020,288384
+Greenwich,2021,289537
+Greenwich,2022,293348
+Greenwich,2023,297945
+Greenwich,2024,301259
+Greenwich,2025,301225
+Hackney,2011,247182
+Hackney,2012,251193
+Hackney,2013,255646
+Hackney,2014,258735
+Hackney,2015,261929
+Hackney,2016,264892
+Hackney,2017,264834
+Hackney,2018,266210
+Hackney,2019,265825
+Hackney,2020,263782
+Hackney,2021,260082
+Hackney,2022,263254
+Hackney,2023,267493
+Hackney,2024,268651
+Hackney,2025,266241
+Hammersmith And Fulham,2011,182445
+Hammersmith And Fulham,2012,184439
+Hammersmith And Fulham,2013,186056
+Hammersmith And Fulham,2014,186659
+Hammersmith And Fulham,2015,187246
+Hammersmith And Fulham,2016,187472
+Hammersmith And Fulham,2017,187720
+Hammersmith And Fulham,2018,189037
+Hammersmith And Fulham,2019,188562
+Hammersmith And Fulham,2020,186555
+Hammersmith And Fulham,2021,183310
+Hammersmith And Fulham,2022,187187
+Hammersmith And Fulham,2023,189683
+Hammersmith And Fulham,2024,190803
+Hammersmith And Fulham,2025,190216
+Haringey,2011,255540
+Haringey,2012,259312
+Haringey,2013,265054
+Haringey,2014,268901
+Haringey,2015,272938
+Haringey,2016,276262
+Haringey,2017,274463
+Haringey,2018,274240
+Haringey,2019,273716
+Haringey,2020,269534
+Haringey,2021,264317
+Haringey,2022,264831
+Haringey,2023,267204
+Haringey,2024,268524
+Haringey,2025,266218
+Harrow,2011,240499
+Harrow,2012,243800
+Harrow,2013,247018
+Harrow,2014,251618
+Harrow,2015,255308
+Harrow,2016,257317
+Harrow,2017,257881
+Harrow,2018,259861
+Harrow,2019,262065
+Harrow,2020,262281
+Harrow,2021,261159
+Harrow,2022,263123
+Harrow,2023,267893
+Harrow,2024,270987
+Harrow,2025,272612
+Havering,2011,237927
+Havering,2012,239946
+Havering,2013,242550
+Havering,2014,246771
+Havering,2015,250449
+Havering,2016,254487
+Havering,2017,257429
+Havering,2018,259229
+Havering,2019,261296
+Havering,2020,261906
+Havering,2021,262086
+Havering,2022,265111
+Havering,2023,270756
+Havering,2024,277042
+Havering,2025,280787
+Hillingdon,2011,275499
+Hillingdon,2012,281263
+Hillingdon,2013,285982
+Hillingdon,2014,290225
+Hillingdon,2015,294011
+Hillingdon,2016,297451
+Hillingdon,2017,299469
+Hillingdon,2018,302263
+Hillingdon,2019,305641
+Hillingdon,2020,306460
+Hillingdon,2021,305107
+Hillingdon,2022,312493
+Hillingdon,2023,322383
+Hillingdon,2024,327886
+Hillingdon,2025,326671
+Hounslow,2011,254927
+Hounslow,2012,260584
+Hounslow,2013,265547
+Hounslow,2014,270773
+Hounslow,2015,275097
+Hounslow,2016,278601
+Hounslow,2017,281117
+Hounslow,2018,285430
+Hounslow,2019,289652
+Hounslow,2020,289773
+Hounslow,2021,288164
+Hounslow,2022,290151
+Hounslow,2023,297085
+Hounslow,2024,300047
+Hounslow,2025,299486
+Islington,2011,206285
+Islington,2012,208762
+Islington,2013,212604
+Islington,2014,214986
+Islington,2015,218255
+Islington,2016,220620
+Islington,2017,221535
+Islington,2018,221453
+Islington,2019,221994
+Islington,2020,221018
+Islington,2021,217050
+Islington,2022,221663
+Islington,2023,225529
+Islington,2024,226183
+Islington,2025,224551
+Kensington And Chelsea,2011,158251
+Kensington And Chelsea,2012,157240
+Kensington And Chelsea,2013,156823
+Kensington And Chelsea,2014,156178
+Kensington And Chelsea,2015,156149
+Kensington And Chelsea,2016,152708
+Kensington And Chelsea,2017,149651
+Kensington And Chelsea,2018,148471
+Kensington And Chelsea,2019,146805
+Kensington And Chelsea,2020,144874
+Kensington And Chelsea,2021,144266
+Kensington And Chelsea,2022,147887
+Kensington And Chelsea,2023,149049
+Kensington And Chelsea,2024,147255
+Kensington And Chelsea,2025,145734
+Kingston Upon Thames,2011,160436
+Kingston Upon Thames,2012,162562
+Kingston Upon Thames,2013,164418
+Kingston Upon Thames,2014,165791
+Kingston Upon Thames,2015,167594
+Kingston Upon Thames,2016,168617
+Kingston Upon Thames,2017,168781
+Kingston Upon Thames,2018,168729
+Kingston Upon Thames,2019,169797
+Kingston Upon Thames,2020,169770
+Kingston Upon Thames,2021,167992
+Kingston Upon Thames,2022,169429
+Kingston Upon Thames,2023,171356
+Kingston Upon Thames,2024,172964
+Kingston Upon Thames,2025,172761
+Lambeth,2011,304481
+Lambeth,2012,310449
+Lambeth,2013,314375
+Lambeth,2014,318196
+Lambeth,2015,322881
+Lambeth,2016,326613
+Lambeth,2017,327227
+Lambeth,2018,328923
+Lambeth,2019,329513
+Lambeth,2020,325527
+Lambeth,2021,317691
+Lambeth,2022,318862
+Lambeth,2023,320532
+Lambeth,2024,318864
+Lambeth,2025,314298
+Lewisham,2011,276938
+Lewisham,2012,281011
+Lewisham,2013,286056
+Lewisham,2014,291086
+Lewisham,2015,295364
+Lewisham,2016,298809
+Lewisham,2017,300924
+Lewisham,2018,303127
+Lewisham,2019,305906
+Lewisham,2020,304169
+Lewisham,2021,300013
+Lewisham,2022,300122
+Lewisham,2023,301374
+Lewisham,2024,302432
+Lewisham,2025,301037
+Merton,2011,200543
+Merton,2012,205166
+Merton,2013,208529
+Merton,2014,211025
+Merton,2015,213791
+Merton,2016,215514
+Merton,2017,215431
+Merton,2018,216171
+Merton,2019,217219
+Merton,2020,217101
+Merton,2021,215426
+Merton,2022,216028
+Merton,2023,218697
+Merton,2024,220020
+Merton,2025,218891
+Newham,2011,310460
+Newham,2012,313750
+Newham,2013,316952
+Newham,2014,322984
+Newham,2015,330322
+Newham,2016,335337
+Newham,2017,338333
+Newham,2018,344570
+Newham,2019,349786
+Newham,2020,350025
+Newham,2021,351256
+Newham,2022,360868
+Newham,2023,373886
+Newham,2024,379479
+Newham,2025,376542
+Redbridge,2011,281395
+Redbridge,2012,285437
+Redbridge,2013,289976
+Redbridge,2014,295837
+Redbridge,2015,301022
+Redbridge,2016,304369
+Redbridge,2017,305937
+Redbridge,2018,308841
+Redbridge,2019,311780
+Redbridge,2020,311750
+Redbridge,2021,310130
+Redbridge,2022,313152
+Redbridge,2023,318749
+Redbridge,2024,323006
+Redbridge,2025,321829
+Richmond Upon Thames,2011,187527
+Richmond Upon Thames,2012,189934
+Richmond Upon Thames,2013,192375
+Richmond Upon Thames,2014,194492
+Richmond Upon Thames,2015,194966
+Richmond Upon Thames,2016,196293
+Richmond Upon Thames,2017,196849
+Richmond Upon Thames,2018,197119
+Richmond Upon Thames,2019,198185
+Richmond Upon Thames,2020,197797
+Richmond Upon Thames,2021,195315
+Richmond Upon Thames,2022,195674
+Richmond Upon Thames,2023,196764
+Richmond Upon Thames,2024,196975
+Richmond Upon Thames,2025,196713
+Southwark,2011,288717
+Southwark,2012,293078
+Southwark,2013,297868
+Southwark,2014,299685
+Southwark,2015,304048
+Southwark,2016,306720
+Southwark,2017,307640
+Southwark,2018,310492
+Southwark,2019,312591
+Southwark,2020,312055
+Southwark,2021,306762
+Southwark,2022,311089
+Southwark,2023,316080
+Southwark,2024,317058
+Southwark,2025,312366
+Sutton,2011,191123
+Sutton,2012,193982
+Sutton,2013,196678
+Sutton,2014,199144
+Sutton,2015,201208
+Sutton,2016,203299
+Sutton,2017,204824
+Sutton,2018,206286
+Sutton,2019,208516
+Sutton,2020,209921
+Sutton,2021,209617
+Sutton,2022,210281
+Sutton,2023,212059
+Sutton,2024,213672
+Sutton,2025,213972
+Tower Hamlets,2011,256012
+Tower Hamlets,2012,261936
+Tower Hamlets,2013,270294
+Tower Hamlets,2014,277060
+Tower Hamlets,2015,282674
+Tower Hamlets,2016,289011
+Tower Hamlets,2017,293526
+Tower Hamlets,2018,300050
+Tower Hamlets,2019,305066
+Tower Hamlets,2020,306780
+Tower Hamlets,2021,312715
+Tower Hamlets,2022,327674
+Tower Hamlets,2023,333985
+Tower Hamlets,2024,336153
+Tower Hamlets,2025,334240
+Waltham Forest,2011,259742
+Waltham Forest,2012,263575
+Waltham Forest,2013,267963
+Waltham Forest,2014,270606
+Waltham Forest,2015,274579
+Waltham Forest,2016,277081
+Waltham Forest,2017,278105
+Waltham Forest,2018,279795
+Waltham Forest,2019,281015
+Waltham Forest,2020,279527
+Waltham Forest,2021,278147
+Waltham Forest,2022,278274
+Waltham Forest,2023,281983
+Waltham Forest,2024,283782
+Waltham Forest,2025,283713
+Wandsworth,2011,307710
+Wandsworth,2012,312262
+Wandsworth,2013,316810
+Wandsworth,2014,319898
+Wandsworth,2015,322658
+Wandsworth,2016,326413
+Wandsworth,2017,329493
+Wandsworth,2018,331069
+Wandsworth,2019,334558
+Wandsworth,2020,333678
+Wandsworth,2021,328429
+Wandsworth,2022,331675
+Wandsworth,2023,335863
+Wandsworth,2024,339727
+Wandsworth,2025,339859
+Westminster,2011,219582
+Westminster,2012,219539
+Westminster,2013,215907
+Westminster,2014,214341
+Westminster,2015,215876
+Westminster,2016,213193
+Westminster,2017,210459
+Westminster,2018,209868
+Westminster,2019,208415
+Westminster,2020,205624
+Westminster,2021,205759
+Westminster,2022,213009
+Westminster,2023,216343
+Westminster,2024,215694
+Westminster,2025,212367

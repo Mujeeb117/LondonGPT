@@ -30,3 +30,8 @@ data/*.joblib
 !data/air.joblib
 !data/deep.joblib
 !data/*_metrics.json
+
+raw_data/
+
+!data/population.csv
+!data/fire.csv
