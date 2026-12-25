@@ -21,3 +21,12 @@ data/*.joblib
 # Development
 .ipynb_checkpoints/
 .vscode/
+
+
+# Approved deployment artifacts
+!data/housing.csv
+!data/housing.joblib
+!data/air.csv
+!data/air.joblib
+!data/deep.joblib
+!data/*_metrics.json
