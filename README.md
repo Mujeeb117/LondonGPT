@@ -1,10 +1,70 @@
-# LondonGPT 3.0 · City intelligence, made simple
+# LondonGPT | AI-powered urban intelligence
 
 **Ask London. Understand London. Predict London.**
 
-A full-stack, local-first AI/data-science portfolio application for London open data. Thirteen question categories, a source-grounded chat interface, three trainable prediction pipelines, optional generative AI (OpenAI or Ollama), evidence-grounded document retrieval, data visualisation and REST API. No Power BI. No GPU or paid API is required for demo mode.
+![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-009688?logo=fastapi&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML%20%26%20DL-F7931E?logo=scikitlearn&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-container%20ready-2496ED?logo=docker&logoColor=white)
 
-> **Status:** runnable research MVP, not a production service. Demo data are synthetic. Live connectors are implemented against documented provider APIs but could not be tested against the internet in the build environment. Real-data model training and public deployment remain operator tasks. The application never substitutes synthetic data into real mode.
+A local-first AI and data science portfolio project that combines London's open datasets, live API connectors, predictive modelling and optional generative AI in one conversational interface. Designed to make urban data accessible while preserving evidence, provenance and model limitations.
+
+**Author:** [Mujeeb](https://github.com/Mujeeb117) · **Status:** locally running research prototype · **Public deployment:** not yet verified
+
+![LondonGPT home interface](docs/screenshots/home.png)
+
+## At a glance
+
+| 13 | 167,118 | 1,606 | 3 |
+| :---: | :---: | :---: | :---: |
+| Intelligence categories | Real property transactions | Hourly PM2.5 observations | Trained prediction pipelines |
+
+- **Generative AI:** optional OpenAI or Ollama question routing and evidence-based explanations.
+- **Machine learning:** Random Forest property estimation and histogram gradient boosting for pollution prediction.
+- **Deep learning:** a three-hidden-layer, direct multi-output neural network for 24-hour pollution forecasting.
+- **NLP and retrieval:** TF-IDF document search, cosine similarity and source-linked context; not embedding-based semantic RAG.
+- **Data engineering and science:** historical data ingestion, live API connectors, temporal validation, baselines and explainability.
+- **Application engineering:** FastAPI, responsive HTML/CSS/JavaScript, automated tests, Docker and GitHub Actions configuration.
+
+> Demo data are explicitly synthetic. Real mode requires the appropriate live source, local dataset or credentials. Selected live connectors have been exercised locally, and all three models have been trained on imported real data. Full live integration, public deployment and security hardening remain to be validated.
+
+## Real-world model evaluation
+
+The following results are from local training runs on imported London data, not the bundled synthetic benchmark. MAE and RMSE are errors (lower is better); R² measures performance relative to the test-set mean and is not a percentage accuracy score.
+
+### Housing — Random Forest regression
+
+**167,118 transactions** from the 2024 and 2025 HM Land Registry annual files. Chronological split: 116,761 training, 25,008 validation, 25,349 test records; test period starts 12 September 2025.
+
+| Metric | Random Forest | Training-median baseline |
+| --- | ---: | ---: |
+| MAE (£) | 236,149.65 | 295,598.68 |
+| RMSE (£) | 494,489.98 | 662,858.22 |
+| R² | 0.4151 | -0.0511 |
+
+**20.1% lower MAE** and **25.4% lower RMSE** relative to the median baseline. The nominal 90% residual interval achieved 90.9% empirical holdout coverage; this is not a guarantee for future transactions or individual subgroups. Absolute errors remain substantial, and the model lacks floor area, bedrooms and granular location attributes. It is not a professional property valuation service.
+
+### Air quality — Gradient Boosting (one-hour holdout)
+
+| Metric | Histogram Gradient Boosting | Persistence baseline |
+| --- | ---: | ---: |
+| MAE (µg/m³) | 1.98 | 1.22 |
+| RMSE (µg/m³) | 2.78 | 1.67 |
+| R² | 0.7252 | 0.9003 |
+
+288 one-step holdout observations. The model underperformed the previous-observation baseline. Its recursive 24-hour inference requires separate multi-step evaluation; the one-step scores do not establish 24-hour accuracy.
+
+### Air quality — Deep neural network (direct 24-hour holdout)
+
+| Metric | ReLU MLP | Previous-day baseline |
+| --- | ---: | ---: |
+| 24-hour MAE (µg/m³) | 5.235 | 5.094 |
+| 24-hour RMSE (µg/m³) | 6.475 | Not recorded |
+
+Architecture: `168 → 96 → 48 → 24 → 24`. 365 strided training windows and 13 non-overlapping test windows. Test period starts 18 December 2025 at 14:00 UTC. The neural network's MAE was approximately 2.8% higher than the seasonal-naive baseline; error increased from 3.056 µg/m³ at hour 1 to 7.420 µg/m³ at hour 24. Non-overlapping windows are not necessarily statistically independent.
+
+Both pollution models use the same 1,606 contiguous hourly PM2.5 readings from **Waterloo Place (CE2), Westminster**, 26 October 2025 02:00 UTC to 31 December 2025 23:00 UTC. No missing values were interpolated. Source: [Westminster City Council reference monitoring station data](https://www.westminster.gov.uk/about-council/data/air-quality-data/air-quality-data-download/reference-monitoring-station-air-quality-data), London Air Quality Network. This is a single-station winter sample, not representative of the entire city or year. Custom forecasts start after the final imported observation, not today's date. The live provider forecast is a separate tool.
+
+**Research conclusion:** retain simple baselines as reference models. More observations, weather covariates and rolling-origin evaluation are higher priorities than increasing model complexity. For the housing model, add richer property attributes and compare against stronger location-conditioned baselines.
+
+Evaluation artifacts (copy the local JSON outputs to these paths before publishing): [housing](docs/real-model-results/housing_metrics.json) · [air](docs/real-model-results/air_metrics.json) · [deep learning](docs/real-model-results/deep_metrics.json). See [synthetic benchmarks](docs/demo-benchmarks.json) for the separate demo evaluation.
 
 ## Quick start (Windows, macOS, Linux)
 
@@ -25,9 +85,11 @@ Open **http://127.0.0.1:8000**. Use **Demo data** first, then select **Real data
 
 ## Interface preview
 
-![Home](docs/screenshots/home.png)
+![Housing result — demo mode](docs/screenshots/housing.png)
 
-![Housing result](docs/screenshots/housing.png)
+![Deep learning forecast — demo mode](docs/screenshots/deep-learning.png)
+
+The screenshots show the bundled demonstration interface, not the real-data evaluation results above.
 
 ## Supported question categories
 
@@ -53,7 +115,7 @@ Housing and housing prediction share one category. The local router is intention
 
 ## Real data and model training
 
-Read [data/README.md](data/README.md) and the [methodology](docs/methodology.md). Review the Land Registry [download conditions](https://www.gov.uk/government/statistical-data-sets/price-paid-data-yearly-file), then optionally download the 2024/2025 files (approximately 286 MB combined):
+Read [data/README.md](data/README.md) and the [methodology](docs/methodology.md). Review the Land Registry [download conditions](https://www.gov.uk/government/statistical-data-sets/price-paid-data-yearly-file), then optionally download the 2024/2025 files (several hundred MB combined; file sizes may change):
 
 ```sh
 python -m londongpt.cli download-housing 2024 2025 --accept-terms
@@ -132,6 +194,17 @@ app.py          FastAPI application
 Dockerfile       container configuration
 ```
 
+## Known limitations and roadmap
+
+| Limitation | Next improvement |
+| --- | --- |
+| Food hygiene and business tools currently analyse a limited first page of returned establishments | Paginate, report coverage and avoid treating a convenience sample as borough-wide results |
+| Local retrieval covers bundled methodology; LLM explanations may still contain mistakes | Add evaluated semantic retrieval over licensed official reports and stronger grounding checks |
+| Housing model has limited property features | Join compatible property attributes; validate temporal and borough-specific errors |
+| Pollution sample is short and the two learned models underperform naive baselines | Add longer station histories, weather features and rolling-origin backtests |
+| Some real categories require credentials or manual imports | Add reproducible ingestion, monitoring and clear missing-data states |
+| Public deployment not yet validated | Provision licensed data/model storage, remote LLM access, authentication, rate limits, secrets management and monitoring |
+
 ## Data attribution
 
-Contains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0 (applies when importing that data). Other providers: [TfL](https://api.tfl.gov.uk/), [Open-Meteo and CAMS](https://open-meteo.com/en/docs/air-quality-api), [Police.uk](https://data.police.uk/docs/), [FSA](https://ratings.food.gov.uk/), [NESO](https://carbonintensity.org.uk/), [Adzuna](https://developer.adzuna.com/), [ONS](https://www.ons.gov.uk/), [London Datastore](https://data.london.gov.uk/). Observe each provider's terms. No external data files or credentials are redistributed.
+Contains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0 (applies when importing that data). Other providers: [TfL](https://api.tfl.gov.uk/), [Open-Meteo and CAMS](https://open-meteo.com/en/docs/air-quality-api), [Police.uk](https://data.police.uk/docs/), [FSA](https://ratings.food.gov.uk/), [NESO](https://carbonintensity.org.uk/), [Adzuna](https://developer.adzuna.com/), [ONS](https://www.ons.gov.uk/), [London Datastore](https://data.london.gov.uk/). Observe each provider's terms. The source package does not redistribute external raw datasets or credentials. Review the current provider terms before publishing derived statistics, model artifacts or a public service.
