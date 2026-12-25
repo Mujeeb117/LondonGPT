@@ -1,0 +1,25 @@
+{
+  "model": {
+    "MAE": 236149.65,
+    "RMSE": 494489.98,
+    "R2": 0.4151
+  },
+  "median_baseline": {
+    "MAE": 295598.68,
+    "RMSE": 662858.22,
+    "R2": -0.0511
+  },
+  "test_coverage": 0.909,
+  "train_rows": 116761,
+  "validation_rows": 25008,
+  "test_rows": 25349,
+  "test_from": "2025-09-12",
+  "feature_importance": {
+    "borough": 227762.78,
+    "property_type": 34652.85,
+    "tenure": 100775.9,
+    "new_build": 6313.92,
+    "year": 0.0,
+    "month": 0.0
+  }
+}

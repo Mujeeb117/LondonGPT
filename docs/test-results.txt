@@ -1,0 +1,20 @@
+LondonGPT 3.0 release verification
+
+Python automated tests: 30 passed (Linux, see build-environment.txt).
+Includes all 13 demo categories, classical ML, direct deep forecast, routing,
+mocked LLM response and failure, invalid citations, API validation, deterministic
+insights, real-mode failure isolation, provider-shaped transport/FSA fixtures,
+missing data handling, health/capabilities, favicon, unsupported queries.
+JavaScript syntax: node --check static/app.js passed.
+Python source compilation: passed.
+Chromium smoke test: passed using an isolated page with actual UI JS and CSS,
+connected to FastAPI TestClient; desktop/mobile layouts, all categories,
+housing chart and expandable table, deep forecast and model evaluation,
+status dialog, new chat, mobile navigation, no JavaScript page errors.
+Notebook: all Python code cells executed in order on synthetic fixtures.
+Synthetic benchmarks: docs/demo-benchmarks.json.
+
+Not verified: real provider requests (external DNS/network blocked), actual
+OpenAI/Ollama inference, real-data training, macOS/Safari, fresh dependency
+installation on another machine, Docker build, GitHub Actions, public hosting.
+No claim of universal absence of errors. No real data or model binaries bundled.
