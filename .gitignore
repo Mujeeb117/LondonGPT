@@ -1,9 +1,23 @@
+# Python environment
 .venv/
-.env
+venv/
 __pycache__/
-.pytest_cache/
 *.pyc
+.pytest_cache/
+
+# API credentials
+.env
+.env.*
+!.env.example
+
+# Datasets and trained models
 data/*.csv
 data/*.joblib
-data/*.json
-!data/README.md
+*.zip
+
+# macOS
+.DS_Store
+
+# Development
+.ipynb_checkpoints/
+.vscode/
