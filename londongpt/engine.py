@@ -134,6 +134,9 @@ def answer(k,q,mode):
  raise ValueError('Unsupported category')
 
 def ask(question,mode='demo',category=None,previous=None,use_llm=False):
+ if question.strip().casefold().startswith('research report:'):
+  from .agent import run
+  return run(question.strip(),mode,use_llm)
  q=question.strip();selected=[category] if category else [];router='selected category' if selected else 'local intent router';
  if not selected and use_llm:selected,router=ai_route(q)
  if not selected:selected=route(q)
