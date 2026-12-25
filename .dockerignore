@@ -7,9 +7,13 @@ data/*.csv
 data/*.joblib
 
 
+
+
 !data/housing.csv
 !data/housing.joblib
 !data/air.csv
 !data/air.joblib
 !data/deep.joblib
+!data/population.csv
+!data/fire.csv
 !data/*_metrics.json
