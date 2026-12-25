@@ -34,4 +34,4 @@ data/*.joblib
 raw_data/
 
 !data/population.csv
-!data/fire.csv
+!data/fire.csv.DS_Store
