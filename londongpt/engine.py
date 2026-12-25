@@ -129,8 +129,8 @@ def answer(k,q,mode):
   if d.empty:raise ValueError('No imported rows match.')
   g=d.groupby(['borough','year'])[metric].agg('sum' if k=='population' else 'median').reset_index();return result(k,mode,f'{"Population estimates" if k=="population" else "Historical median response seconds"} for {len(g)} borough-year records.',records(g),bar('borough',metric),['User-imported data in real mode; confirm year, source and coverage. Fire figures are research only, not emergency advice.'])
  if k=='knowledge':
-  from .rag import search
-  hits=search(q);return result(k,mode,'Relevant methodology passages retrieved from the bundled documentation.',[{'topic':x['topic'],'passage':x['text'],'score':x['score']} for x in hits],notes=['Local TF-IDF retrieval, not open-web search.'],citations=hits)
+  from .rag import search_with_method
+  hits,method=search_with_method(q);return result(k,mode,f'Relevant methodology passages retrieved from the bundled documentation using {method}.',[{'topic':x['topic'],'passage':x['text'],'score':x['score']} for x in hits],notes=[f'{method} retrieval, not open-web search. Similarity scores are not confidence probabilities.'],citations=hits,retrieval_method=method)
  raise ValueError('Unsupported category')
 
 def ask(question,mode='demo',category=None,previous=None,use_llm=False):
