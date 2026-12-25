@@ -16,7 +16,7 @@ TfL service status and bike docking feeds are snapshots. Bike distances use a lo
 Police street-level reports cover an approximate one-mile radius and anonymised locations. Counts are not population-normalised rates or a safety score. Fire response data is historical and imported by the operator; median times are for research and not for operational dispatch or emergency decisions.
 
 ## Food business and job market
-The food hygiene connector reads up to 100 establishments on the first provider page. Its distribution is not a representative sample of an entire borough. Food businesses are not all businesses. Adzuna returns a page of listings; salary may be estimated, and job counts are not a complete measure of labour demand.
+The food connector retrieves sequential pages of up to 200 establishments, bounded by a configurable page limit and a soft retrieval time budget. Duplicate identifiers are removed. Partial or unverified coverage is not a representative sample of an entire borough. Food businesses are not all businesses. Adzuna returns a page of listings; salary may be estimated, and job counts are not a complete measure of labour demand.
 
 ## Population and energy
 Population estimates must be imported with one total per borough/year from a documented official source. Regional carbon intensity is a forecast for grid electricity, not household emissions or consumption.

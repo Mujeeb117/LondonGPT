@@ -56,7 +56,8 @@ def tfl(path):return fetch('https://api.tfl.gov.uk/'+path,{'app_key':os.getenv('
 def fsa(borough):
  headers={'x-api-version':'2','Accept':'application/json'}; authorities=fetch('https://api.ratings.food.gov.uk/Authorities',headers=headers,ttl=86400)['authorities'];norm=lambda x: re.sub(r'[^a-z0-9]','',x.casefold().replace('&','and')); matches=[x for x in authorities if norm(x['Name'])==norm(borough)];
  if not matches:raise ValueError('No exact food authority match; cannot safely query this borough.')
- p=fetch('https://api.ratings.food.gov.uk/Establishments',{'localAuthorityId':matches[0]['LocalAuthorityId'],'pageSize':100,'pageNumber':1},headers);return p.get('establishments',[]),p.get('meta',{}).get('totalCount')
+ from .fsa_pages import collect
+ return collect(fetch,matches[0]['LocalAuthorityId'],headers)
 
 def answer(k,q,mode):
  s=q.casefold();locs=locate(q);name,b,lat,lon=(locs or [('Central London','Westminster',51.5074,-.1278)])[0];ls=list(dict.fromkeys(x[1] for x in locs)); demo_mode=mode=='demo'
@@ -109,9 +110,9 @@ def answer(k,q,mode):
   if not ls:raise ValueError('Specify a London borough for food business or hygiene data.')
   if len(ls)>1:raise ValueError('This module analyses one borough per query.')
   a=[{'RatingValue':str(i%6),'BusinessType':['Restaurant/Cafe/Canteen','Retailers - other','Takeaway/sandwich shop'][i%3]} for i in range(100)] if demo_mode else None
-  if demo_mode:total=100
-  else:a,total=fsa(b)
-  field='RatingValue' if k=='food' else 'BusinessType';rows=counts(str(x.get(field,'Unknown')) for x in a);return result(k,mode,f'Distribution for {len(a)} establishments returned in {b} (provider total: {total if total is not None else "unknown"}).',rows,bar('category','count'),['First API page only; not a representative sample or complete business census.'])
+  if demo_mode:total=100;food_notes=['Synthetic fixture only; not real establishments.']
+  else:a,total,food_notes=fsa(b)
+  field='RatingValue' if k=='food' else 'BusinessType';rows=[{'category':key,'count':value} for key,value in Counter(str(x.get(field,'Unknown')) for x in a).most_common()];return result(k,mode,f'Distribution for {len(a)} establishments returned in {b} (provider total: {total if total is not None else "unknown"}).',rows,bar('category','count'),food_notes)
  if k=='energy':
   p={'data':[{'from':'2025-01-01T12:00Z','to':'2025-01-01T12:30Z','regions':[{'regionid':13,'shortname':'London','intensity':{'forecast':125,'index':'moderate'},'generationmix':[{'fuel':'wind','perc':40},{'fuel':'gas','perc':35},{'fuel':'nuclear','perc':25}]}]}]} if demo_mode else fetch('https://api.carbonintensity.org.uk/regional');d=p['data'][0];r=next((x for x in d['regions'] if x['shortname'].lower()=='london'),None)
   if r is None:raise ValueError('London region not in provider response.')
