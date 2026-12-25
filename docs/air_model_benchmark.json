@@ -1,0 +1,116 @@
+{
+  "observations": 1606,
+  "from": "2025-10-26T02:00:00+00:00",
+  "to": "2025-12-31T23:00:00+00:00",
+  "units": "µg/m³",
+  "method": "Chronological 60/20/20; select on validation; refit selected model on first 80%; observed history at each forecast origin.",
+  "limitations": "Historical exploratory benchmark. The original series has already been used for evaluation; a fresh future period is needed for independent confirmation. One-hour test boundary differs from v3. No production artifacts changed.",
+  "1h": {
+    "horizon_hours": 1,
+    "train_windows": 795,
+    "validation_windows": 321,
+    "test_windows": 322,
+    "validation_from": "2025-12-05T05:00:00+00:00",
+    "test_from": "2025-12-18T14:00:00+00:00",
+    "validation_metrics": {
+      "persistence": {
+        "MAE": 1.2312,
+        "RMSE": 1.8675
+      },
+      "previous_day": {
+        "MAE": 3.6408,
+        "RMSE": 4.7637
+      },
+      "naive_blend": {
+        "MAE": 2.078,
+        "RMSE": 2.7352
+      },
+      "ridge_residual": {
+        "MAE": 1.2597,
+        "RMSE": 1.7849
+      },
+      "mlp_residual": {
+        "MAE": 2.0963,
+        "RMSE": 2.8587
+      },
+      "gradient_boosting_residual": {
+        "MAE": 1.4507,
+        "RMSE": 2.0599
+      }
+    },
+    "selected_on_validation": "persistence",
+    "selected_test_metrics": {
+      "MAE": 1.1904,
+      "RMSE": 1.6268
+    },
+    "test_baselines": {
+      "persistence": {
+        "MAE": 1.1904,
+        "RMSE": 1.6268
+      },
+      "previous_day": {
+        "MAE": 5.2155,
+        "RMSE": 6.468
+      },
+      "naive_blend": {
+        "MAE": 2.8042,
+        "RMSE": 3.4903
+      }
+    },
+    "warnings": [
+      "Validation mlp_residual: Stochastic Optimizer: Maximum iterations (250) reached and the optimization hasn't converged yet."
+    ]
+  },
+  "24h": {
+    "horizon_hours": 24,
+    "train_windows": 258,
+    "validation_windows": 13,
+    "test_windows": 13,
+    "validation_from": "2025-12-05T05:00:00+00:00",
+    "test_from": "2025-12-18T14:00:00+00:00",
+    "validation_metrics": {
+      "persistence": {
+        "MAE": 3.1676,
+        "RMSE": 4.3234
+      },
+      "previous_day": {
+        "MAE": 3.4455,
+        "RMSE": 4.4888
+      },
+      "naive_blend": {
+        "MAE": 2.838,
+        "RMSE": 3.9498
+      },
+      "ridge_residual": {
+        "MAE": 2.7379,
+        "RMSE": 3.5565
+      },
+      "mlp_residual": {
+        "MAE": 3.4446,
+        "RMSE": 4.6153
+      }
+    },
+    "selected_on_validation": "ridge_residual",
+    "selected_test_metrics": {
+      "MAE": 3.8021,
+      "RMSE": 4.9469
+    },
+    "test_baselines": {
+      "persistence": {
+        "MAE": 3.7946,
+        "RMSE": 4.8307
+      },
+      "previous_day": {
+        "MAE": 5.0942,
+        "RMSE": 6.3653
+      },
+      "naive_blend": {
+        "MAE": 4.2014,
+        "RMSE": 5.216
+      }
+    },
+    "warnings": [
+      "Validation mlp_residual: Stochastic Optimizer: Maximum iterations (250) reached and the optimization hasn't converged yet."
+    ]
+  }
+}
