@@ -1,210 +1,213 @@
-# LondonGPT | AI-powered urban intelligence
+# LondonGPT 4.0
 
-**Ask London. Understand London. Predict London.**
+**An AI-powered urban intelligence and data science workspace for London.**
 
-![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-009688?logo=fastapi&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML%20%26%20DL-F7931E?logo=scikitlearn&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-container%20ready-2496ED?logo=docker&logoColor=white)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/) [![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/) [![Docker](https://img.shields.io/badge/Docker-Deployment-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-A local-first AI and data science portfolio project that combines London's open datasets, live API connectors, predictive modelling and optional generative AI in one conversational interface. Designed to make urban data accessible while preserving evidence, provenance and model limitations.
+[**Live application**](https://londongpt.onrender.com/) · [**API documentation**](https://londongpt.onrender.com/docs) · [**GitHub repository**](https://github.com/Mujeeb117/LondonGPT)
 
-**Author:** [Mujeeb](https://github.com/Mujeeb117) · **Status:** locally running research prototype · **Public deployment:** not yet verified
+LondonGPT brings together public-sector datasets, live data services, predictive models and evidence-grounded generative AI in a single conversational interface. It is an end-to-end portfolio project demonstrating data engineering, data science, machine learning, deep learning, NLP and cloud application development.
 
-![LondonGPT home interface](docs/screenshots/home.png)
+![LondonGPT Tower Bridge workspace](docs/screenshots/v4-home.png)
 
-## At a glance
+*Interface preview from a development test build. The Tower Bridge artwork is AI-generated. The live deployment may differ.*
 
-| 13 | 167,118 | 1,606 | 3 |
-| :---: | :---: | :---: | :---: |
-| Intelligence categories | Real property transactions | Hourly PM2.5 observations | Trained prediction pipelines |
+## Project highlights
 
-- **Generative AI:** optional OpenAI or Ollama question routing and evidence-based explanations.
-- **Machine learning:** Random Forest property estimation and histogram gradient boosting for pollution prediction.
-- **Deep learning:** a three-hidden-layer, direct multi-output neural network for 24-hour pollution forecasting.
-- **NLP and retrieval:** TF-IDF document search, cosine similarity and source-linked context; not embedding-based semantic RAG.
-- **Data engineering and science:** historical data ingestion, live API connectors, temporal validation, baselines and explainability.
-- **Application engineering:** FastAPI, responsive HTML/CSS/JavaScript, automated tests, Docker and GitHub Actions configuration.
+| Capability | Scope |
+|---|---|
+| Urban intelligence | 13 categories spanning housing, transport, environment, employment and more |
+| Property modelling | 167,118 historical registered sales |
+| Air-quality modelling | 1,606 consecutive hourly PM2.5 measurements |
+| Predictive pipelines | Random Forest, Gradient Boosting and a multi-output neural network |
+| Generative AI | Groq-hosted LLM, optional OpenAI and local Ollama |
+| Retrieval | TF-IDF in the lightweight cloud configuration; optional MiniLM semantic retrieval locally |
+| Evaluation | Chronological holdouts, statistical baselines, exploratory model benchmarks and 47 passing local automated tests (latest reported run) |
 
-> Demo data are explicitly synthetic. Real mode requires the appropriate live source, local dataset or credentials. Selected live connectors have been exercised locally, and all three models have been trained on imported real data. Full live integration, public deployment and security hardening remain to be validated.
+## What you can ask
 
-## Real-world model evaluation
-
-The following results are from local training runs on imported London data, not the bundled synthetic benchmark. MAE and RMSE are errors (lower is better); R² measures performance relative to the test-set mean and is not a percentage accuracy score.
-
-### Housing — Random Forest regression
-
-**167,118 transactions** from the 2024 and 2025 HM Land Registry annual files. Chronological split: 116,761 training, 25,008 validation, 25,349 test records; test period starts 12 September 2025.
-
-| Metric | Random Forest | Training-median baseline |
-| --- | ---: | ---: |
-| MAE (£) | 236,149.65 | 295,598.68 |
-| RMSE (£) | 494,489.98 | 662,858.22 |
-| R² | 0.4151 | -0.0511 |
-
-**20.1% lower MAE** and **25.4% lower RMSE** relative to the median baseline. The nominal 90% residual interval achieved 90.9% empirical holdout coverage; this is not a guarantee for future transactions or individual subgroups. Absolute errors remain substantial, and the model lacks floor area, bedrooms and granular location attributes. It is not a professional property valuation service.
-
-### Air quality — Gradient Boosting (one-hour holdout)
-
-| Metric | Histogram Gradient Boosting | Persistence baseline |
-| --- | ---: | ---: |
-| MAE (µg/m³) | 1.98 | 1.22 |
-| RMSE (µg/m³) | 2.78 | 1.67 |
-| R² | 0.7252 | 0.9003 |
-
-288 one-step holdout observations. The model underperformed the previous-observation baseline. Its recursive 24-hour inference requires separate multi-step evaluation; the one-step scores do not establish 24-hour accuracy.
-
-### Air quality — Deep neural network (direct 24-hour holdout)
-
-| Metric | ReLU MLP | Previous-day baseline |
-| --- | ---: | ---: |
-| 24-hour MAE (µg/m³) | 5.235 | 5.094 |
-| 24-hour RMSE (µg/m³) | 6.475 | Not recorded |
-
-Architecture: `168 → 96 → 48 → 24 → 24`. 365 strided training windows and 13 non-overlapping test windows. Test period starts 18 December 2025 at 14:00 UTC. The neural network's MAE was approximately 2.8% higher than the seasonal-naive baseline; error increased from 3.056 µg/m³ at hour 1 to 7.420 µg/m³ at hour 24. Non-overlapping windows are not necessarily statistically independent.
-
-Both pollution models use the same 1,606 contiguous hourly PM2.5 readings from **Waterloo Place (CE2), Westminster**, 26 October 2025 02:00 UTC to 31 December 2025 23:00 UTC. No missing values were interpolated. Source: [Westminster City Council reference monitoring station data](https://www.westminster.gov.uk/about-council/data/air-quality-data/air-quality-data-download/reference-monitoring-station-air-quality-data), London Air Quality Network. This is a single-station winter sample, not representative of the entire city or year. Custom forecasts start after the final imported observation, not today's date. The live provider forecast is a separate tool.
-
-**Research conclusion:** retain simple baselines as reference models. More observations, weather covariates and rolling-origin evaluation are higher priorities than increasing model complexity. For the housing model, add richer property attributes and compare against stronger location-conditioned baselines.
-
-Evaluation artifacts (copy the local JSON outputs to these paths before publishing): [housing](docs/real-model-results/housing_metrics.json) · [air](docs/real-model-results/air_metrics.json) · [deep learning](docs/real-model-results/deep_metrics.json). See [synthetic benchmarks](docs/demo-benchmarks.json) for the separate demo evaluation.
-
-## Quick start (Windows, macOS, Linux)
-
-Use Python 3.11 or 3.12. From the extracted `LondonGPT-Final` directory:
-
-```sh
-python -m venv .venv
-```
-
-Windows PowerShell: `.venv\Scripts\Activate.ps1` (or use `.venv\Scripts\python.exe` directly if activation is blocked). macOS/Linux: `source .venv/bin/activate`.
-
-```sh
-python -m pip install -r requirements.txt
-python -m uvicorn app:app --host 127.0.0.1 --port 8000
-```
-
-Open **http://127.0.0.1:8000**. Use **Demo data** first, then select **Real data**. Each sidebar item provides a sample query. Swagger API docs: http://127.0.0.1:8000/docs.
-
-## Interface preview
-
-![Housing result — demo mode](docs/screenshots/housing.png)
-
-![Deep learning forecast — demo mode](docs/screenshots/deep-learning.png)
-
-The screenshots show the bundled demonstration interface, not the real-data evaluation results above.
-
-## Supported question categories
-
-| Category | Try this | Real data path |
+| Topic | Example question | Data source |
 |---|---|---|
-| Housing | Compare median property prices in Greenwich and Newham | Land Registry annual CSV import |
-| Housing prediction | Predict the price of a leasehold flat in Stratford | Trained local model |
-| Transport | Which Tube lines have disruptions? | TfL status API |
-| Cycling | Where are bikes available near Westminster? | TfL BikePoint API |
-| Air quality | Forecast PM2.5 in Westminster tomorrow | Open-Meteo/CAMS |
-| Air quality (deep learning) | Forecast PM2.5 using the deep learning neural network | Trained local neural model |
-| Weather | Will it rain in Camden tomorrow? | Open-Meteo |
-| Crime | Show reported crime categories near Stratford in 2025-01 | Police.uk |
-| Food hygiene | Show food hygiene ratings in Camden | FSA |
-| Food business | What types of food businesses operate in Westminster? | FSA |
-| Energy | What is London’s electricity carbon intensity? | NESO |
-| Jobs | Find data scientist jobs in London | Adzuna (credentials) |
-| Population | Compare population in Camden and Newham | Normalised ONS CSV import |
-| Fire response | Compare historical fire response times in London | Normalised LFB CSV import |
-| Research | What are the limitations of LondonGPT data? | Local documentation retrieval |
+| Housing & property | Compare median property prices in Greenwich and Newham. | HM Land Registry |
+| Public transport | Which Tube lines have disruptions? | TfL Unified API |
+| Cycling & mobility | Where are bikes available near Westminster? | TfL BikePoint |
+| Air quality | Forecast PM2.5 in Westminster tomorrow. | Open-Meteo / CAMS; separate historical ML models |
+| Weather & climate | Will it rain in Camden tomorrow? | Open-Meteo |
+| Reported crime | Show reported crime categories near Stratford. | Police.uk |
+| Food hygiene | Show food hygiene ratings in Camden. | Food Standards Agency |
+| Food business | What types of food businesses operate in Westminster? | Food Standards Agency |
+| Energy & carbon | What is London's electricity carbon intensity? | NESO Carbon Intensity API |
+| Jobs & skills | Find data scientist jobs in London. | Adzuna |
+| Population & demographics | Compare population in Camden and Newham. | ONS mid-year estimates, 2011–2025 |
+| Fire & emergency research | Compare historical fire response times in London. | London Fire Brigade mobilisation records |
+| Research & methodology | What are the limitations of LondonGPT's prediction models? | Bundled methodology documentation |
 
-Housing and housing prediction share one category. The local router is intentionally bounded: use explicit category selection when needed. Multi-topic queries can dispatch up to three tools. This is not unrestricted general-purpose London Q&A; a category can provide only the analytics implemented for it. English examples are tested.
+Data availability depends on provider access, configured credentials, imported datasets and the deployed revision. Demo mode uses explicitly labelled synthetic fixtures; it does not silently replace failed real-data requests.
 
-## Real data and model training
+## AI and application engineering
 
-Read [data/README.md](data/README.md) and the [methodology](docs/methodology.md). Review the Land Registry [download conditions](https://www.gov.uk/government/statistical-data-sets/price-paid-data-yearly-file), then optionally download the 2024/2025 files (several hundred MB combined; file sizes may change):
+- **Generative AI:** OpenAI-compatible Groq integration for optional structured intent routing and explanations grounded in retrieved evidence. Original data results remain visible when the LLM is unavailable.
+- **Conversation context:** lightweight session-based follow-up resolution for relevant topics and locations. It is not persistent long-term memory.
+- **Semantic retrieval:** optional `all-MiniLM-L6-v2` embeddings (384 dimensions), cosine similarity and NumPy vector search. TF-IDF remains available as the lower-memory retrieval backend on Render.
+- **Research agent:** bounded, read-only multi-source workflow. An explicit report request can cover up to three supported topics, two named boroughs and six tool executions. Planning is deterministic, with optional LLM synthesis rather than unrestricted autonomous execution.
+- **Explainable AI:** housing predictions use Random Forest path decomposition and permutation importance for model interpretation, not causal effects or SHAP values.
+- **Reliable data access:** bounded FSA pagination, duplicate handling, partial-coverage reporting and provider-failure handling.
+- **Frontend:** responsive chat workspace, topic navigation, charts, tables, downloadable results and source links.
 
-```sh
-python -m londongpt.cli download-housing 2024 2025 --accept-terms
-python -m londongpt.cli ingest data/pp-2024.csv data/pp-2025.csv
-python -m londongpt.cli train housing
-```
-
-If downloading fails, use the official manual downloads and rerun ingestion. Real mode reads `data/housing.csv` and `data/housing.joblib`. Restart the server after training. The app reports test metrics and the empirical calibration interval. Train the gradient-boosting and deep neural models with `python -m londongpt.cli train air` and `python -m londongpt.cli train deep` after importing an hourly series. Do not load untrusted joblib files.
-
-## Optional AI and job-search credentials
-
-Copy `.env.example` to `.env`. Set `OPENAI_API_KEY` and a supported `OPENAI_MODEL` for optional LLM routing and evidence-grounded explanations. Enable **Settings → Enable generative AI** in the UI. The question, retrieved document passages and selected result rows may be sent to the configured provider. The LLM cannot execute arbitrary code; its text is labelled and the original deterministic results remain visible. Citation IDs are validated, but the generated text is not guaranteed factually correct. The default local router runs offline. For real jobs, set `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` from https://developer.adzuna.com/. Set `TFL_APP_KEY` if needed. Never commit `.env`.
-
-For local inference, install [Ollama](https://ollama.com/), run `ollama pull llama3.2:3b`, start Ollama, set `LLM_PROVIDER=ollama` and `OLLAMA_MODEL=llama3.2:3b` in `.env`, then restart the app. No per-request cloud API fee; the model must fit your machine. Docker-to-host Ollama requires separate network configuration.
-
-## Architecture
+### Architecture
 
 ```mermaid
 flowchart TD
- U[Responsive chat UI] --> A[FastAPI /api/ask]
- A --> R[Local intent router / optional LLM]
- R --> T[Allowlisted domain tools]
- T --> P[Live API connectors + TTL cache]
- T --> D[Local CSV analytics]
- T --> M[ML prediction pipelines]
- T --> K[TF-IDF document retrieval]
- P --> E[Structured evidence and provenance]
- D --> E
- M --> E
- K --> E
- E --> G[Optional LLM explanation with validated source IDs]
- E --> V[Tables, SVG charts, model diagnostics, JSON export]
- G --> V
+    UI[Responsive web workspace] --> API[FastAPI API]
+    API --> CTX[Conversation context]
+    CTX --> ROUTE[Intent routing / bounded research planner]
+    ROUTE --> LIVE[Live API connectors]
+    ROUTE --> DATA[Normalised London datasets]
+    ROUTE --> ML[ML and DL inference]
+    ROUTE --> RAG[Document retrieval]
+    RAG --> TF[TF-IDF: cloud default]
+    RAG --> EMB[MiniLM: optional local embeddings]
+    LIVE --> E[Structured evidence and limitations]
+    DATA --> E
+    ML --> E
+    TF --> E
+    EMB --> E
+    E --> GEN[Optional LLM synthesis and citation checks]
+    E --> OUT[Source-linked results and charts]
+    GEN --> OUT
+    OUT --> UI
 ```
 
-## ML and evaluation
+### Example research workflow
 
-- Housing: one-hot categorical preprocessing, random forest regression, temporal 70/15/15 splits, median baseline, MAE/RMSE/R², holdout permutation feature importance and a validation-calibrated residual interval. The model is an historical research estimate, not a current valuation. No floor area or bedrooms.
-- Air: histogram gradient boosting using 1h/24h/168h lag features, chronological test split, persistence baseline and 24-step recursive inference. One-step holdout metrics are not a measure of multi-step forecast accuracy.
-- Deep learning: direct multi-output MLP (168-hour input; three ReLU hidden layers; 24 hourly predictions), standardized features and targets, Adam optimizer, chronological split and non-overlapping holdout forecast windows. Evaluated on full 24-hour MAE/RMSE and previous-day baseline. No GPU required.
-- RAG: TF-IDF retrieval over bundled methodology with optional evidence-grounded generative explanation. Not open-web search or semantic vector embedding retrieval.
-- Deterministic key insights work without an LLM. Optional LLM routes intent and explains selected evidence, preserving tables and sources.
-- The UI marks every answer as synthetic or real, shows the source, retrieval time, limitations and exportable JSON. It does not claim that retrieval time is data freshness.
-
-## Reproducible data-science notebook
-
-For exploratory analysis and independently reproducible evaluation, install the optional notebook dependencies with `python -m pip install -r requirements-notebooks.txt` and run `jupyter lab`. Open `notebooks/01_data_science_lab.ipynb`. The notebook defaults to synthetic data and supports documented real imports. See `docs/demo-benchmarks.json` for the synthetic benchmark obtained during this build.
-
-## Tests and deployment
-
-```sh
-python -m pytest -q
+```text
+Research report: housing, population, crime in Camden and Newham
 ```
 
-For an optional browser smoke test, install `playwright`, then `python -m playwright install chromium` and run `PYTHONPATH=. python scripts/browser_smoke.py` from the project root (macOS/Linux). It uses an isolated browser page connected to the FastAPI test client and writes screenshots; set `CHROMIUM_PATH` to use a system browser.
+The planner dispatches housing and population comparisons and separate crime queries for each location. The synthesis preserves different source periods and geographical scopes. Point-based crime counts are not borough-wide crime rates or safety rankings.
 
-The GitHub Actions workflow runs tests on pushes and pull requests. Tests cover every demo category, routing, prediction intervals, forecasting, failure handling and selected provider-shaped fixtures. JavaScript syntax can be checked with `node --check static/app.js` if Node is installed.
+## Model evaluation
 
-```sh
-docker build -t londongpt .
-docker run --rm -p 127.0.0.1:8000:8000 --env-file .env -v "$PWD/data:/app/data" londongpt
+All results below are from local historical-data experiments, not claims of future accuracy. MAE and RMSE measure error; lower is better. R² is not a percentage accuracy score.
+
+### Housing — Random Forest regression
+
+Training data: 167,118 transactions from 2024–2025. Chronological split: 116,761 training, 25,008 validation and 25,349 test transactions.
+
+| Metric | Random Forest | Training-median baseline |
+|---|---:|---:|
+| MAE | £236,149.65 | £295,598.68 |
+| RMSE | £494,489.98 | £662,858.22 |
+| R² | 0.4151 | -0.0511 |
+
+The model reduced MAE by **20.1%** relative to the median baseline. The nominal 90% empirical prediction interval covered 90.9% of holdout observations. Absolute errors remain large; features do not include bedrooms, floor area or granular property attributes. This is a research estimate, not a professional valuation.
+
+### Air quality — historical forecasting
+
+The dataset contains 1,606 contiguous hourly PM2.5 readings from Waterloo Place (CE2), Westminster, 26 October to 31 December 2025. This is a single-station winter sample, not a representative sample of all London.
+
+| Original trained pipeline | Holdout MAE (µg/m³) | Baseline MAE (µg/m³) |
+|---|---:|---:|
+| Histogram Gradient Boosting, one-hour forecast | 1.980 | 1.220 (persistence) |
+| Direct 24-hour MLP forecast | 5.235 | 5.094 (previous day) |
+
+The MLP architecture is `168 → 96 → 48 → 24 → 24`, using dense ReLU layers and Adam. Both original models underperformed their respective baselines. Historical model forecasts begin after the last imported observation; the separate live air-quality provider supplies current forecast dates.
+
+### Exploratory model-selection benchmark
+
+Additional chronological 60/20/20 experiments compare persistence, previous-day forecasts, Ridge residual regression, MLP residual models and Gradient Boosting where applicable. Candidate selection uses validation MAE.
+
+| Horizon | Validation-selected method | Test MAE | Persistence test MAE |
+|---|---|---:|---:|
+| 1 hour | Persistence | 1.1904 | 1.1904 |
+| 24 hours | Ridge residual | 3.8021 | 3.7946 |
+
+The 24-hour Ridge model improved on the previous-day baseline (5.0942) but not persistence. The MLP optimiser reported a convergence warning. The benchmark uses previously studied historical observations, with 13 non-overlapping 24-hour test windows; independent future-period validation is still needed. One-hour test boundaries differ from the original experiment. Production model artifacts were not replaced by the benchmark.
+
+Run `python benchmark_air_models.py` with the prepared hourly data to reproduce the exploratory evaluation. See `docs/air_model_benchmark.json` and the methodology for details.
+
+## Run locally
+
+Python 3.12 recommended. Clone the repository and start with Demo data; Real data requires appropriate files and credentials.
+
+```bash
+git clone https://github.com/Mujeeb117/LondonGPT.git
+cd LondonGPT
+python -m venv .venv
+source .venv/bin/activate  # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+cp .env.example .env
+python -m uvicorn app:app --reload --env-file .env
 ```
 
-Docker requires a `.env` file (copy `.env.example` first). On Windows, use an absolute path for the volume if needed. Docker excludes imported CSV/model artifacts from the image and mounts them separately. Local demo mode needs no external API calls after installing dependencies. Public deployments require authentication, request limits, provider terms review, monitoring and abuse protection. Docker and CI configuration are included but not executed in this build environment. See `docs/test-results.txt` for the precise verification scope.
+Open `http://127.0.0.1:8000/`. On Windows, create `.env` from `.env.example` with your editor or PowerShell's `Copy-Item` instead of `cp` if needed.
 
-## Repository layout
+### Optional configuration
 
+Set the required variables in your local `.env` or Render's Environment settings. Never commit actual API keys.
+
+```dotenv
+LLM_PROVIDER=groq
+GROQ_API_KEY=
+GROQ_MODEL=openai/gpt-oss-20b
+LLM_REQUESTS_PER_MINUTE=6
+LLM_REQUESTS_PER_DAY=100
+RAG_BACKEND=tfidf
+ADZUNA_APP_ID=
+ADZUNA_APP_KEY=
 ```
-londongpt/       domain catalog, data pipelines, ML, connectors, routing, retrieval, CLI
-static/          responsive web application (HTML, CSS, JS)
-data/            data import instructions; local files generated by operator
-docs/            methodology and portfolio notes
-tests/           automated tests
-.github/         CI workflow
-app.py          FastAPI application
-Dockerfile       container configuration
+
+Enable the AI setting in the interface when the provider is configured. For optional local semantic retrieval, install `sentence-transformers`, set `RAG_BACKEND=semantic`, and allow the pretrained MiniLM model to download. Keep the lightweight `tfidf` configuration on memory-constrained Render instances. OpenAI and Ollama can be selected through `LLM_PROVIDER` with their corresponding model and connection settings.
+
+### Data preparation and training
+
+See [data import instructions](data/README.md) and [methodology](docs/methodology.md). Source downloads and derived dataset redistribution must comply with the relevant licences and terms.
+
+```bash
+python -m londongpt.cli download-housing 2024 2025 --accept-terms
+python -m londongpt.cli ingest data/pp-2024.csv data/pp-2025.csv
+python -m londongpt.cli train housing
+# After preparing the real hourly PM2.5 dataset:
+python -m londongpt.cli train air
+python -m londongpt.cli train deep
 ```
 
-## Known limitations and roadmap
+Population and fire data preparation scripts normalise the original ONS workbook and LFB mobilisation CSV into application-ready tables. Retain only permitted processed data and trusted model artifacts in deployment. Never load untrusted joblib files.
 
-| Limitation | Next improvement |
-| --- | --- |
-| Food hygiene and business tools currently analyse a limited first page of returned establishments | Paginate, report coverage and avoid treating a convenience sample as borough-wide results |
-| Local retrieval covers bundled methodology; LLM explanations may still contain mistakes | Add evaluated semantic retrieval over licensed official reports and stronger grounding checks |
-| Housing model has limited property features | Join compatible property attributes; validate temporal and borough-specific errors |
-| Pollution sample is short and the two learned models underperform naive baselines | Add longer station histories, weather features and rolling-origin backtests |
-| Some real categories require credentials or manual imports | Add reproducible ingestion, monitoring and clear missing-data states |
-| Public deployment not yet validated | Provision licensed data/model storage, remote LLM access, authentication, rate limits, secrets management and monitoring |
+## API and testing
 
-## Data attribution
+| Endpoint | Purpose |
+|---|---|
+| `GET /health` | Service health |
+| `GET /api/categories` | Supported topics and sources |
+| `GET /api/capabilities` | Configured provider and data/model availability |
+| `POST /api/ask` | Structured question and result interface |
+| `GET /docs` | Interactive OpenAPI documentation |
+| `GET /docs/methodology` | Research methodology |
 
-Contains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0 (applies when importing that data). Other providers: [TfL](https://api.tfl.gov.uk/), [Open-Meteo and CAMS](https://open-meteo.com/en/docs/air-quality-api), [Police.uk](https://data.police.uk/docs/), [FSA](https://ratings.food.gov.uk/), [NESO](https://carbonintensity.org.uk/), [Adzuna](https://developer.adzuna.com/), [ONS](https://www.ons.gov.uk/), [London Datastore](https://data.london.gov.uk/). Observe each provider's terms. The source package does not redistribute external raw datasets or credentials. Review the current provider terms before publishing derived statistics, model artifacts or a public service.
+```bash
+RAG_BACKEND=tfidf python -m pytest -q
+```
+
+Latest reported local regression run: **47 passed, 50 warnings**. The run used TF-IDF; it does not establish semantic retrieval quality, provider uptime or security. NumPy timedelta deprecation warnings remain to be addressed. File availability flags do not prove successful model inference.
+
+## Deployment, responsible AI and limitations
+
+The application is containerised with Docker and hosted on Render. A previous release is publicly deployed; verify the latest v4 revision and every enabled feature before announcing release completion.
+
+- AI-enabled questions and selected evidence may be sent to the configured LLM provider. Do not enter personal or confidential information. Valid citation identifiers do not guarantee a factually correct explanation.
+- Cloud LLM limits are process-local and shared across users. They reset on restart and are not durable per-user quotas or comprehensive abuse prevention.
+- Food API results can be incomplete due to pagination limits or provider failures. Job advertisements and predicted salaries are not a complete labour-market census or verified employer compensation.
+- Population figures are historical mid-year estimates. Fire data represents appliance attendance times, not necessarily first-vehicle response times. Police data uses anonymised representative-point searches, not borough safety rankings.
+- Historical model outputs are experimental and should not be used for property transactions, medical decisions, operational dispatch or emergency planning.
+- Confirm public API usage permissions, attribution, dataset redistribution rights, and security protections before broader distribution. The project is a research prototype, not a production-certified service.
+
+## Data sources
+
+[HM Land Registry](https://www.gov.uk/government/statistical-data-sets/price-paid-data-yearly-file) · [TfL](https://api.tfl.gov.uk/) · [Open-Meteo](https://open-meteo.com/) · [Police.uk](https://data.police.uk/) · [Food Standards Agency](https://ratings.food.gov.uk/) · [Carbon Intensity](https://carbonintensity.org.uk/) · [Adzuna](https://developer.adzuna.com/) · [ONS](https://www.ons.gov.uk/) · [London Datastore](https://data.london.gov.uk/) · [Westminster City Council](https://www.westminster.gov.uk/)
+
+## Author
+
+**Mujeeb** · [GitHub @Mujeeb117](https://github.com/Mujeeb117)
+
+Built as an applied AI, data science and machine learning engineering portfolio project, with an emphasis on reproducible evaluation, transparent evidence and practical deployment.
